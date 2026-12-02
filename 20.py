@@ -1,15 +1,16 @@
-number = [10, 20, 12, 40, 45, 50]
+# Given a number, count how many times each digit from 0 to 9 appears without converting the number into a string.
 
-largest = 0
-second = 0
+n = 1223456758
 
-for n in number:
-    if n > largest:
-        second = largest
-        largest = n
+for i in range(10):
+    count = 0
+    temp = n
 
-    elif n > second and n != largest:
-        second = n
+    while temp > 0:
+        digit = temp % 10
+        if digit == i:
+            count = count + 1
 
-print("Largest:", largest)
-print("Second Largest:", second)
+        temp = temp // 10
+    print(i,":",count)
+        
